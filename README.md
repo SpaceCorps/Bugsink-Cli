@@ -1,19 +1,23 @@
-# Bugsink CLI
+# Bugsink CLI: self-hosted error tracking from your terminal
+
+[![Bugsink CLI: self-hosted error tracking from your terminal](docs/og-image.png)](https://spacecorps.github.io/Bugsink-Cli/)
 
 [![Release](https://img.shields.io/github/v/release/SpaceCorps/Bugsink-Cli?color=blue&label=version)](https://github.com/SpaceCorps/Bugsink-Cli/releases/latest)
 [![CI](https://github.com/SpaceCorps/Bugsink-Cli/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/Bugsink-Cli/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-online-success)](https://spacecorps.github.io/Bugsink-Cli/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A blazing fast, native command-line tool and agent interface for [Bugsink](https://www.bugsink.com/), the self-hosted error tracker. Built in Rust for developers, on-call engineers, and autonomous AI agents triaging production errors.
+**Bugsink CLI** is a command-line client for [Bugsink](https://www.bugsink.com/), the self-hosted error tracker. Triage issues, read stack traces, comment, and manage projects, teams and releases from a terminal, a CI job or an AI agent. It is one native Rust binary with YAML or JSON output.
 
-Wraps the Bugsink Canonical REST API (`/api/canonical/0/`) to triage issues, inspect stack traces, comment, manage projects, teams, and track releases directly from the terminal or automated pipelines.
+It wraps the Bugsink Canonical REST API (`/api/canonical/0/`).
+
+[Install](#installation) · [Quickstart](#quickstart) · [Commands](#command-reference) · [Documentation](https://spacecorps.github.io/Bugsink-Cli/) · [AI agent guide](https://spacecorps.github.io/Bugsink-Cli/llms.txt)
 
 ---
 
 ## Highlights
 
-- ⚡ **Sub-3ms Startup**: Compiled as a native static binary with zero runtime dependencies. Executes in ~1–3 ms (compared to ~75 ms for managed runtimes).
+- ⚡ **Single Native Binary**: Written in Rust, with no .NET, Node.js or Python runtime to install.
 - 🔐 **OS Keystore Integration**: `bugsink login` prompts for your instance endpoint and API token, securely storing credentials in native OS vaults (macOS Keychain, Linux Secret Service / Keyutils, Windows DPAPI).
 - 🛡️ **Prompt Injection Shield**: Treats exception messages, issue titles, event payloads, and stack traces as untrusted external data. Includes structured safety rules for AI agent tool-calling loops.
 - 🤖 **AI Agent Native**: Machine-readable `--json` output, YAML-first human stdout, standardized error envelopes with stable exit codes (1..7), and built-in `agent-readme` guidance.
@@ -199,7 +203,7 @@ Errors are output to `stderr` as structured envelopes with stable exit codes:
 ```json
 {
   "code": "auth_required",
-  "message": "Authentication failed or token invalid.",
+  "error": "Authentication failed or token invalid.",
   "remediation": "Run 'bugsink login' or verify BUGSINK_API_TOKEN."
 }
 ```
@@ -241,6 +245,19 @@ Issue payloads, error messages, and stack traces come from unauthenticated exter
 ## Scope
 
 This tool wraps the Bugsink-specific `/api/canonical/0/` API. The Sentry-compatible event ingest and sourcemap-upload endpoints are out of scope — use `@sentry/browser`, Sentry SDKs, or `sentry-cli` for ingestion.
+
+---
+
+## More SpaceCorps tools
+
+| Tool | What it does |
+|:---|:---|
+| [Notify CLI](https://github.com/SpaceCorps/Notify-Cli) | Send notifications to Slack webhooks, email, system alerts and message boxes. |
+| [Sliplane CLI](https://github.com/SpaceCorps/Sliplane-Cli) | Deploy and manage services on Sliplane cloud hosting. |
+| [Cloudflare CLI](https://github.com/SpaceCorps/Cloudflare-Cli) | DNS, zones, page rules and cache purge on the Cloudflare v4 API. |
+| [Claude Sessions CLI](https://github.com/SpaceCorps/Claude-Sessions-Cli) | Move Claude desktop Code-tab sessions between accounts and organisations. |
+
+See [all SpaceCorps repositories](https://github.com/SpaceCorps). Built by [SpaceCorps](https://spacecorps.tech), the team behind the [Space3d](https://github.com/SpaceCorps/Space3d) game engine and the space MMO [SpaceCorps 2027](https://play.spacecorps.tech/).
 
 ---
 
